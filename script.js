@@ -1,0 +1,81 @@
+
+let contador = 0;
+let input = document.getElementById("inputTarefa");
+let btnAdd = document.getElementById("btn-add");
+let main = document.getElementById("areaLista");
+
+function addTarefa() {
+
+    //PEGAR O VALOR DIGITADO NO INPUT
+    let valorInput = input.value;
+
+    //SE NAO FOR VAZIO,NEM NULO,NEM INDEFINIDO
+
+    if ((valorInput !=="") && (valorInput !== null) && (valorInput !== undefined)) {
+
+        ++contador;
+
+        let novoItem = `<div id="${contador}" class="item">
+        <div class="item-icone" onclick="marcarTarefa(${contador})">
+          <i id="icone_${contador}" class="mdi mdi-circle-outline"></i>
+        </div>
+        <div class="item-nome" onclick="marcarTarefa(${contador})">${valorInput}</div>
+        <div  onclick="deletar(${contador})" class="item-botao">
+          <button class="delete">
+            <i class="mdi mdi-delete"></i>
+            Deletar
+          </button>
+        </div>
+      </div>`;
+        //ADICIONAR NOVO ITEM NA TELA
+        main.innerHTML += novoItem;
+        //ZERAR OS CAMPOS
+        input.value = "";
+        input.focus();
+    }
+
+}
+
+input.addEventListener("keyup", function(event) {
+
+    //SE TECLOU ENTER
+    if (event.keyCode === 13) {
+        event.preventDefault();
+        btnAdd.click();
+
+    }
+
+});
+
+function deletar(id) {
+
+    var tarefa = document.getElementById(id);
+    tarefa.remove();
+
+}
+
+function marcarTarefa(id) {
+
+    var item = document.getElementById(id);
+    var classe = item.getAttribute('class');
+
+    if (classe === "item") {
+
+        item.classList.add("clickado")
+
+        var icone = document.getElementById("icone_"+id);
+        icone.classList.remove("mdi-circle-outline");
+        icone.classList.add("mdi-check-circle");
+
+        item.parentNode.appendChild(item);
+
+    }else {
+
+        item.classList.remove("clickado")
+
+        var icone = document.getElementById("icone_"+id);
+        icone.classList.remove("mdi-check-circle");
+        icone.classList.add("mdi-circle-outline");
+
+    }
+}
